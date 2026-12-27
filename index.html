@@ -3289,14 +3289,14 @@
 
       const col2Desc = document.querySelector('#val-col2')?.closest('.metric-card')?.querySelector('.metric-desc');
       if (col2Desc) {
-        col2Desc.textContent = "Khung chuẩn: Phần I (30) + Phần II (70) = 100";
+        col2Desc.textContent = "Khung chuẩn: Phần I (30) + Phần II (60) = 90";
       }
 
       document.getElementById("val-col1").textContent = p1.toFixed(1);
       document.getElementById("max-col1").textContent = maxP1 || 30;
-      const displayP2 = (Math.abs(p2 - 50) < 1e-6 && (Math.round(maxP2) === 70)) ? 70 : p2;
+      const displayP2 = (Math.abs(p2 - 50) < 1e-6 && (Math.round(maxP2) === 60)) ? 60 : p2;
       document.getElementById("val-col2").textContent = displayP2.toFixed(1);
-      document.getElementById("max-col2").textContent = (Math.round(maxP2) || 70);
+      document.getElementById("max-col2").textContent = (Math.round(maxP2) || 60);
       document.getElementById("max-total-base").textContent = baseMax;
       document.getElementById("val-bonus").textContent = part3PlusBonus.toFixed(1);
       var _bs = document.getElementById("bonusScoreText"); if (_bs) _bs.textContent = bonusScore.toFixed(1);
@@ -3307,14 +3307,14 @@
 
       if (finalTotal >= 90) {
         if (hasUnder70) {
-          rank = "Mức 2: Tốt (hạ bậc do tiêu chí < 70%)";
+          rank = "Mức 2: Hoàn thành tốt nhiệm vụ (hạ bậc do có tiêu chí < 70% điểm chuẩn)";
           badgeClass = "rank-b";
         } else {
-          rank = "Mức 1: Xuất sắc";
+          rank = "Mức 1: Hoàn thành Xuất sắc nhiệm vụ";
           badgeClass = "rank-a";
         }
       } else if (finalTotal >= 70) {
-        rank = "Mức 2: Tốt";
+        rank = "Mức 2: Hoàn thành tốt nhiệm vụ";
         badgeClass = "rank-b";
       } else if (finalTotal >= 50) {
         rank = "Mức 3: Đạt yêu cầu";
@@ -3554,8 +3554,8 @@
 
         const ptNum = parseFloat(officialPt);
         if (!rankText) {
-          if (ptNum >= 90) rankText = "Mức 1: Xuất sắc";
-          else if (ptNum >= 70) rankText = "Mức 2: Tốt";
+          if (ptNum >= 90) rankText = "Mức 1: Hoàn thành Xuất sắc nhiệm vụ";
+          else if (ptNum >= 70) rankText = "Mức 2: Hoàn thành Tốt nhiệm vụ";
           else if (ptNum >= 50) rankText = "Mức 3: Đạt yêu cầu";
           else rankText = "Mức 4: Cần cố gắng";
         }
